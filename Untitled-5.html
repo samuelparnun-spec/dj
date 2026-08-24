@@ -1,0 +1,2725 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Máquinas Virtuales | Centro Interactivo</title>
+
+<style>
+
+/* =====================================================
+   ESTILOS GENERALES
+===================================================== */
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    min-height:100vh;
+    color:white;
+    background:
+        radial-gradient(circle at top left,#1e40af 0%,transparent 35%),
+        radial-gradient(circle at bottom right,#4c1d95 0%,transparent 35%),
+        #020617;
+}
+
+button{
+    font-family:inherit;
+}
+
+header{
+    text-align:center;
+    padding:35px 20px 20px;
+}
+
+header h1{
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+header p{
+    color:#cbd5e1;
+    font-size:18px;
+}
+
+/* =====================================================
+   MENÚ
+===================================================== */
+
+nav{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+    padding:15px;
+    background:rgba(2,6,23,.9);
+    border-top:1px solid #1e293b;
+    border-bottom:1px solid #1e293b;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+nav button{
+    border:1px solid #334155;
+    background:#1e293b;
+    color:white;
+    padding:12px 18px;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.2s;
+}
+
+nav button:hover{
+    background:#2563eb;
+    transform:translateY(-2px);
+}
+
+/* =====================================================
+   CONTENEDOR
+===================================================== */
+
+.container{
+    width:1100px;
+    max-width:94%;
+    margin:35px auto 60px;
+}
+
+/* =====================================================
+   PANTALLAS
+===================================================== */
+
+.screen{
+    display:none;
+}
+
+.screen.active{
+    display:block;
+}
+
+/* =====================================================
+   INICIO
+===================================================== */
+
+.hero{
+    text-align:center;
+    background:rgba(15,23,42,.92);
+    padding:55px 30px;
+    border-radius:28px;
+    border:1px solid #334155;
+    box-shadow:0 25px 70px rgba(0,0,0,.35);
+}
+
+.hero .big-icon{
+    font-size:80px;
+    margin-bottom:15px;
+}
+
+.hero h2{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    max-width:750px;
+    margin:auto;
+    color:#cbd5e1;
+    line-height:1.7;
+    font-size:18px;
+}
+
+.main-button{
+    margin-top:30px;
+    border:0;
+    padding:17px 32px;
+    border-radius:15px;
+    background:#2563eb;
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.main-button:hover{
+    transform:scale(1.05);
+}
+
+/* =====================================================
+   ACTIVIDADES
+===================================================== */
+
+.activity-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:16px;
+}
+
+.activity-card{
+    background:rgba(15,23,42,.95);
+    border:1px solid #334155;
+    border-radius:18px;
+    padding:22px;
+    transition:.25s;
+}
+
+.activity-card:hover{
+    transform:translateY(-5px);
+    border-color:#3b82f6;
+    box-shadow:0 10px 30px rgba(37,99,235,.15);
+}
+
+.activity-icon{
+    font-size:42px;
+    margin-bottom:12px;
+}
+
+.activity-card h3{
+    font-size:19px;
+    margin-bottom:10px;
+}
+
+.activity-card p{
+    color:#94a3b8;
+    line-height:1.45;
+    min-height:62px;
+}
+
+.activity-card button{
+    width:100%;
+    margin-top:16px;
+    padding:11px;
+    border:0;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.activity-card button:hover{
+    background:#1d4ed8;
+}
+
+/* =====================================================
+   JUEGO
+===================================================== */
+
+.game{
+    background:rgba(15,23,42,.96);
+    border:1px solid #334155;
+    border-radius:25px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 20px 60px rgba(0,0,0,.3);
+}
+
+.game-title{
+    font-size:32px;
+    margin-bottom:8px;
+}
+
+.game-description{
+    color:#94a3b8;
+    margin-bottom:25px;
+}
+
+/* =====================================================
+   MARCADOR
+===================================================== */
+
+.scoreboard{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.score-box{
+    min-width:170px;
+    background:#1e293b;
+    padding:15px 25px;
+    border-radius:15px;
+    border:1px solid #334155;
+}
+
+.score-box span{
+    display:block;
+    font-size:34px;
+    font-weight:bold;
+    margin-top:5px;
+}
+
+/* =====================================================
+   PROGRESO
+===================================================== */
+
+.progress-container{
+    width:100%;
+    height:9px;
+    background:#334155;
+    border-radius:20px;
+    overflow:hidden;
+    margin-bottom:25px;
+}
+
+.progress-bar{
+    height:100%;
+    width:0%;
+    background:#22c55e;
+    transition:.3s;
+}
+
+/* =====================================================
+   PREGUNTA
+===================================================== */
+
+.question{
+    background:#f8fafc;
+    color:#111827;
+    padding:30px;
+    border-radius:20px;
+    margin-bottom:22px;
+}
+
+.question-number{
+    color:#64748b;
+    font-size:14px;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+.question h3{
+    font-size:24px;
+    line-height:1.4;
+}
+
+/* =====================================================
+   RESPUESTAS
+===================================================== */
+
+.answers{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+}
+
+.answer-button{
+    border:0;
+    padding:18px;
+    border-radius:14px;
+    background:#2563eb;
+    color:white;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.answer-button:hover{
+    transform:translateY(-3px);
+    filter:brightness(1.1);
+}
+
+.answer-button.correct{
+    background:#16a34a;
+}
+
+.answer-button.wrong{
+    background:#dc2626;
+}
+
+/* =====================================================
+   FEEDBACK
+===================================================== */
+
+.feedback{
+    min-height:55px;
+    padding:15px;
+    margin:15px 0;
+    font-size:19px;
+    font-weight:bold;
+}
+
+.next-button{
+    border:0;
+    background:#f59e0b;
+    color:#111827;
+    padding:13px 26px;
+    border-radius:12px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* =====================================================
+   BOTÓN VOLVER
+===================================================== */
+
+.back-button{
+    margin-top:20px;
+    border:0;
+    background:#475569;
+    color:white;
+    padding:11px 20px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+/* =====================================================
+   REPASO
+===================================================== */
+
+.review{
+    background:#0f172a;
+    padding:35px;
+    border-radius:22px;
+    border:1px solid #334155;
+}
+
+.review h2{
+    text-align:center;
+    margin-bottom:25px;
+    font-size:32px;
+}
+
+.review-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+}
+
+.review-item{
+    background:#1e293b;
+    padding:20px;
+    border-radius:15px;
+}
+
+.review-item h3{
+    margin-bottom:8px;
+}
+
+.review-item p{
+    color:#cbd5e1;
+    line-height:1.5;
+}
+
+/* =====================================================
+   RESULTADO
+===================================================== */
+
+.final-result{
+    text-align:center;
+    padding:40px;
+}
+
+.final-result .trophy{
+    font-size:80px;
+}
+
+.final-result h2{
+    font-size:38px;
+    margin:15px 0;
+}
+
+.final-result p{
+    font-size:20px;
+    color:#cbd5e1;
+    margin:10px;
+}
+
+/* =====================================================
+   TIMER
+===================================================== */
+
+.timer{
+    font-size:35px;
+    font-weight:bold;
+    margin:15px;
+    color:#f59e0b;
+}
+
+/* =====================================================
+   MODAL
+===================================================== */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.75);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:500;
+    padding:20px;
+}
+
+.modal.active{
+    display:flex;
+}
+
+.modal-content{
+    background:#0f172a;
+    padding:35px;
+    border-radius:20px;
+    width:500px;
+    max-width:100%;
+    text-align:center;
+    border:1px solid #334155;
+}
+
+.modal-content h2{
+    margin-bottom:15px;
+}
+
+.modal-content p{
+    color:#cbd5e1;
+    line-height:1.6;
+}
+
+.modal-content button{
+    margin-top:20px;
+    border:0;
+    padding:12px 25px;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width:900px){
+
+    .activity-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:600px){
+
+    header h1{
+        font-size:30px;
+    }
+
+    .activity-grid{
+        grid-template-columns:1fr;
+    }
+
+    .answers{
+        grid-template-columns:1fr;
+    }
+
+    .review-grid{
+        grid-template-columns:1fr;
+    }
+
+    .scoreboard{
+        flex-direction:column;
+    }
+
+    .hero h2{
+        font-size:30px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header>
+
+<h1>🖥️ Centro Interactivo</h1>
+
+<p>
+Máquinas Virtuales • Snapshots • Backups • Recuperación
+</p>
+
+</header>
+
+
+<!-- =====================================================
+     NAV
+===================================================== -->
+
+<nav>
+
+<button onclick="showScreen('home')">
+🏠 Inicio
+</button>
+
+<button onclick="showScreen('activities')">
+🎮 Actividades
+</button>
+
+<button onclick="showScreen('review')">
+📚 Repaso
+</button>
+
+<button onclick="showScreen('results')">
+🏆 Resultados
+</button>
+
+</nav>
+
+
+<div class="container">
+
+
+<!-- =====================================================
+     INICIO
+===================================================== -->
+
+<section id="home" class="screen active">
+
+<div class="hero">
+
+<div class="big-icon">
+🖥️
+</div>
+
+<h2>
+¡Aprende jugando!
+</h2>
+
+<p>
+
+Bienvenido al Centro Interactivo de Máquinas Virtuales.
+
+Aquí encontrarás 20 actividades para aprender y
+repasar conceptos como máquinas virtuales,
+Snapshots, Backups, tipos de respaldo y recuperación.
+
+</p>
+
+<button
+class="main-button"
+onclick="showScreen('activities')">
+
+🚀 Comenzar
+
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     ACTIVIDADES
+===================================================== -->
+
+<section id="activities" class="screen">
+
+<h2 style="text-align:center;margin-bottom:25px;">
+🎮 Selecciona una actividad
+</h2>
+
+<div class="activity-grid">
+
+
+<!-- 1 -->
+
+<div class="activity-card">
+<div class="activity-icon">🖥️</div>
+<h3>1. Máquina Virtual</h3>
+<p>Descubre qué es una máquina virtual.</p>
+<button onclick="startActivity(0)">Jugar</button>
+</div>
+
+
+<!-- 2 -->
+
+<div class="activity-card">
+<div class="activity-icon">⚡</div>
+<h3>2. Ventajas</h3>
+<p>Identifica las ventajas de utilizar máquinas virtuales.</p>
+<button onclick="startActivity(1)">Jugar</button>
+</div>
+
+
+<!-- 3 -->
+
+<div class="activity-card">
+<div class="activity-icon">⚠️</div>
+<h3>3. Desventajas</h3>
+<p>Descubre los posibles problemas y limitaciones.</p>
+<button onclick="startActivity(2)">Jugar</button>
+</div>
+
+
+<!-- 4 -->
+
+<div class="activity-card">
+<div class="activity-icon">🎯</div>
+<h3>4. Usos</h3>
+<p>Reconoce los usos comunes de las máquinas virtuales.</p>
+<button onclick="startActivity(3)">Jugar</button>
+</div>
+
+
+<!-- 5 -->
+
+<div class="activity-card">
+<div class="activity-icon">⚙️</div>
+<h3>5. Operaciones</h3>
+<p>Identifica operaciones realizadas con máquinas virtuales.</p>
+<button onclick="startActivity(4)">Jugar</button>
+</div>
+
+
+<!-- 6 -->
+
+<div class="activity-card">
+<div class="activity-icon">📸</div>
+<h3>6. Snapshot</h3>
+<p>Aprende qué es una instantánea.</p>
+<button onclick="startActivity(5)">Jugar</button>
+</div>
+
+
+<!-- 7 -->
+
+<div class="activity-card">
+<div class="activity-icon">🔄</div>
+<h3>7. Uso del Snapshot</h3>
+<p>Descubre para qué sirven las instantáneas.</p>
+<button onclick="startActivity(6)">Jugar</button>
+</div>
+
+
+<!-- 8 -->
+
+<div class="activity-card">
+<div class="activity-icon">⚖️</div>
+<h3>8. Snapshot vs Backup</h3>
+<p>Compara ambas herramientas.</p>
+<button onclick="startActivity(7)">Jugar</button>
+</div>
+
+
+<!-- 9 -->
+
+<div class="activity-card">
+<div class="activity-icon">💾</div>
+<h3>9. Backup</h3>
+<p>Comprueba cuánto sabes sobre copias de seguridad.</p>
+<button onclick="startActivity(8)">Jugar</button>
+</div>
+
+
+<!-- 10 -->
+
+<div class="activity-card">
+<div class="activity-icon">📦</div>
+<h3>10. Backup Completo</h3>
+<p>Identifica las características del backup completo.</p>
+<button onclick="startActivity(9)">Jugar</button>
+</div>
+
+
+<!-- 11 -->
+
+<div class="activity-card">
+<div class="activity-icon">➕</div>
+<h3>11. Incremental</h3>
+<p>Aprende cómo funciona el backup incremental.</p>
+<button onclick="startActivity(10)">Jugar</button>
+</div>
+
+
+<!-- 12 -->
+
+<div class="activity-card">
+<div class="activity-icon">🔀</div>
+<h3>12. Diferencial</h3>
+<p>Aprende cómo funciona el backup diferencial.</p>
+<button onclick="startActivity(11)">Jugar</button>
+</div>
+
+
+<!-- 13 -->
+
+<div class="activity-card">
+<div class="activity-icon">🚨</div>
+<h3>13. Recuperación</h3>
+<p>Resuelve problemas de recuperación.</p>
+<button onclick="startActivity(12)">Jugar</button>
+</div>
+
+
+<!-- 14 -->
+
+<div class="activity-card">
+<div class="activity-icon">🧠</div>
+<h3>14. ¿Qué elegirías?</h3>
+<p>Elige la mejor solución para cada situación.</p>
+<button onclick="startActivity(13)">Jugar</button>
+</div>
+
+
+<!-- 15 -->
+
+<div class="activity-card">
+<div class="activity-icon">✅</div>
+<h3>15. Verdadero o Falso</h3>
+<p>Responde afirmaciones sobre máquinas virtuales.</p>
+<button onclick="startActivity(14)">Jugar</button>
+</div>
+
+
+<!-- 16 -->
+
+<div class="activity-card">
+<div class="activity-icon">🔗</div>
+<h3>16. Relaciona</h3>
+<p>Relaciona conceptos con sus definiciones.</p>
+<button onclick="startActivity(15)">Jugar</button>
+</div>
+
+
+<!-- 17 -->
+
+<div class="activity-card">
+<div class="activity-icon">🕵️</div>
+<h3>17. Detecta el error</h3>
+<p>Encuentra qué está mal en cada situación.</p>
+<button onclick="startActivity(16)">Jugar</button>
+</div>
+
+
+<!-- 18 -->
+
+<div class="activity-card">
+<div class="activity-icon">⏱️</div>
+<h3>18. Contrarreloj</h3>
+<p>Responde antes de que se acabe el tiempo.</p>
+<button onclick="startActivity(17)">Jugar</button>
+</div>
+
+
+<!-- 19 -->
+
+<div class="activity-card">
+<div class="activity-icon">👥</div>
+<h3>19. Reto por Equipos</h3>
+<p>Compitan entre Equipo 1 y Equipo 2.</p>
+<button onclick="startActivity(18)">Jugar</button>
+</div>
+
+
+<!-- 20 -->
+
+<div class="activity-card">
+<div class="activity-icon">👑</div>
+<h3>20. Gran Quiz Final</h3>
+<p>El desafío definitivo sobre todo el tema.</p>
+<button onclick="startActivity(19)">Jugar</button>
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     JUEGO
+===================================================== -->
+
+<section id="game" class="screen">
+
+<div class="game">
+
+<h2
+id="gameTitle"
+class="game-title">
+</h2>
+
+<p
+id="gameDescription"
+class="game-description">
+</p>
+
+
+<div
+id="timer"
+class="timer"
+style="display:none;">
+</div>
+
+
+<div class="scoreboard">
+
+<div class="score-box">
+
+🏆 Puntos
+
+<span id="points">
+0
+</span>
+
+</div>
+
+<div
+id="teamBox"
+class="score-box"
+style="display:none;">
+
+👥 Equipo
+
+<span id="teamNumber">
+1
+</span>
+
+</div>
+
+</div>
+
+
+<div class="progress-container">
+
+<div
+id="progress"
+class="progress-bar">
+</div>
+
+</div>
+
+
+<div class="question">
+
+<div
+id="questionNumber"
+class="question-number">
+</div>
+
+<h3 id="questionText">
+</h3>
+
+</div>
+
+
+<div
+id="answers"
+class="answers">
+</div>
+
+
+<div
+id="feedback"
+class="feedback">
+</div>
+
+
+<button
+id="nextButton"
+class="next-button"
+onclick="nextQuestion()"
+style="display:none;">
+
+➡️ Siguiente
+
+</button>
+
+
+<br>
+
+
+<button
+class="back-button"
+onclick="showScreen('activities')">
+
+⬅️ Volver
+
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     REPASO
+===================================================== -->
+
+<section id="review" class="screen">
+
+<div class="review">
+
+<h2>
+📚 Repaso rápido
+</h2>
+
+
+<div class="review-grid">
+
+
+<div class="review-item">
+
+<h3>🖥️ Máquina virtual</h3>
+
+<p>
+Es un entorno que permite ejecutar un sistema
+operativo de manera virtual dentro de otro sistema.
+</p>
+
+</div>
+
+
+<div class="review-item">
+
+<h3>⚡ Ventajas</h3>
+
+<p>
+Permiten probar sistemas, aprovechar recursos,
+crear entornos aislados y ejecutar diferentes sistemas.
+</p>
+
+</div>
+
+
+<div class="review-item">
+
+<h3>⚠️ Desventajas</h3>
+
+<p>
+Pueden consumir bastante RAM, CPU y almacenamiento.
+</p>
+
+</div>
+
+
+<div class="review-item">
+
+<h3>📸 Snapshot</h3>
+
+<p>
+Guarda el estado de una máquina virtual en un
+momento determinado.
+</p>
+
+</div>
+
+
+<div class="review-item">
+
+<h3>💾 Backup</h3>
+
+<p>
+Es una copia de seguridad utilizada para recuperar
+datos o sistemas.
+</p>
+
+</div>
+
+
+<div class="review-item">
+
+<h3>📦 Backup completo</h3>
+
+<p>
+Realiza una copia de todos los datos seleccionados.
+</p>
+
+</div>
+
+
+<div class="review-item">
+
+<h3>➕ Backup incremental</h3>
+
+<p>
+Guarda los cambios realizados desde el último backup.
+</p>
+
+</div>
+
+
+<div class="review-item">
+
+<h3>🔀 Backup diferencial</h3>
+
+<p>
+Guarda los cambios realizados desde el último backup
+completo.
+</p>
+
+</div>
+
+
+<div class="review-item">
+
+<h3>🔄 Recuperación</h3>
+
+<p>
+Proceso de restaurar una máquina virtual o sus datos
+después de una falla.
+</p>
+
+</div>
+
+
+<div class="review-item">
+
+<h3>⚖️ Snapshot vs Backup</h3>
+
+<p>
+El Snapshot sirve principalmente para volver a un
+estado anterior; el Backup protege datos para
+recuperarlos posteriormente.
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     RESULTADOS
+===================================================== -->
+
+<section id="results" class="screen">
+
+<div class="game">
+
+<div class="final-result">
+
+<div class="trophy">
+🏆
+</div>
+
+<h2>
+Tus resultados
+</h2>
+
+<p>
+Puntos acumulados:
+<strong id="totalPoints">
+0
+</strong>
+</p>
+
+<p>
+Actividades completadas:
+<strong id="completedActivities">
+0
+</strong>
+</p>
+
+<br>
+
+<button
+class="main-button"
+onclick="showScreen('activities')">
+
+🎮 Seguir jugando
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   BANCO DE PREGUNTAS
+===================================================== */
+
+const activities = [
+
+/* 1 */
+
+{
+title:"🖥️ Actividad 1 - Máquina Virtual",
+
+description:"Comprueba si sabes qué es una máquina virtual.",
+
+questions:[
+
+{
+q:"¿Qué es una máquina virtual?",
+
+a:[
+"Un entorno que simula una computadora mediante software",
+"Una impresora",
+"Un cable de red",
+"Un tipo de monitor"
+],
+
+c:0
+},
+
+{
+q:"¿Puede una máquina virtual ejecutar un sistema operativo?",
+
+a:[
+"Sí",
+"No",
+"Solo los fines de semana",
+"Solo si no tiene RAM"
+],
+
+c:0
+},
+
+{
+q:"¿Dónde se ejecuta normalmente una máquina virtual?",
+
+a:[
+"Sobre un equipo físico mediante un hipervisor",
+"En una hoja de papel",
+"En un teclado",
+"En una impresora"
+],
+
+c:0
+}
+
+]
+},
+
+
+/* 2 */
+
+{
+title:"⚡ Actividad 2 - Ventajas",
+
+description:"Identifica las ventajas de utilizar máquinas virtuales.",
+
+questions:[
+
+{
+q:"¿Cuál es una ventaja de las máquinas virtuales?",
+
+a:[
+"Permiten crear entornos aislados",
+"Eliminan todo consumo de RAM",
+"No necesitan almacenamiento",
+"Siempre son más rápidas que las físicas"
+],
+
+c:0
+},
+
+{
+q:"¿Pueden utilizarse para probar sistemas operativos?",
+
+a:[
+"Sí",
+"No",
+"Solo en servidores",
+"Solo en teléfonos"
+],
+
+c:0
+},
+
+{
+q:"¿Qué pueden ayudar a reducir?",
+
+a:[
+"La necesidad de tener varios equipos físicos",
+"La cantidad de electricidad a cero",
+"El tamaño del monitor",
+"El número de teclas"
+],
+
+c:0
+}
+
+]
+},
+
+
+/* 3 */
+
+{
+title:"⚠️ Actividad 3 - Desventajas",
+
+description:"Descubre las limitaciones de las máquinas virtuales.",
+
+questions:[
+
+{
+q:"¿Cuál es una posible desventaja?",
+
+a:[
+"Consumen recursos del equipo físico",
+"No necesitan CPU",
+"No necesitan RAM",
+"No ocupan almacenamiento"
+],
+
+c:0
+},
+
+{
+q:"¿Qué recursos puede consumir una máquina virtual?",
+
+a:[
+"RAM, CPU y almacenamiento",
+"Solo el teclado",
+"Solo el mouse",
+"Ninguno"
+],
+
+c:0
+},
+
+{
+q:"Si una computadora tiene pocos recursos, una VM puede:",
+
+a:[
+"Funcionar lentamente",
+"Duplicar automáticamente la RAM",
+"Crear otro procesador físico",
+"No afectar nunca al rendimiento"
+],
+
+c:0
+}
+
+]
+},
+
+
+/* 4 */
+
+{
+title:"🎯 Actividad 4 - Usos comunes",
+
+description:"Identifica para qué se utilizan.",
+
+questions:[
+
+{
+q:"¿Cuál es un uso común?",
+
+a:[
+"Probar software",
+"Limpiar físicamente el monitor",
+"Cargar una batería",
+"Imprimir documentos"
+],
+
+c:0
+},
+
+{
+q:"¿Pueden utilizarse para desarrollo de software?",
+
+a:[
+"Sí",
+"No",
+"Solo sin Internet",
+"Solo en consolas"
+],
+
+c:0
+},
+
+{
+q:"¿También pueden utilizarse como servidores?",
+
+a:[
+"Sí",
+"No",
+"Solo como impresoras",
+"Solo como teclados"
+],
+
+c:0
+}
+
+]
+},
+
+
+/* 5 */
+
+{
+title:"⚙️ Actividad 5 - Operaciones",
+
+description:"Identifica operaciones comunes con máquinas virtuales.",
+
+questions:[
+
+{
+q:"¿Cuál es una operación común?",
+
+a:[
+"Iniciar una máquina virtual",
+"Escanear una hoja",
+"Imprimir una foto",
+"Cargar un teléfono"
+],
+
+c:0
+},
+
+{
+q:"¿Se puede reiniciar una máquina virtual?",
+
+a:[
+"Sí",
+"No",
+"Solo una vez",
+"Solo los domingos"
+],
+
+c:0
+},
+
+{
+q:"¿Se puede clonar una máquina virtual?",
+
+a:[
+"Sí",
+"No",
+"Solo si está apagada físicamente",
+"Solo con una impresora"
+],
+
+c:0
+}
+
+]
+},
+
+
+/* 6 */
+
+{
+title:"📸 Actividad 6 - Snapshot",
+
+description:"Descubre qué es una instantánea.",
+
+questions:[
+
+{
+q:"¿Qué es un Snapshot?",
+
+a:[
+"Una captura del estado de una máquina virtual",
+"Un antivirus",
+"Una memoria RAM",
+"Una impresora"
+],
+
+c:0
+},
+
+{
+q:"¿En qué momento representa al sistema?",
+
+a:[
+"En un momento específico",
+"Solo después de un año",
+"Solo al comprar la computadora",
+"Nunca"
+],
+
+c:0
+},
+
+{
+q:"¿Un Snapshot permite guardar un estado anterior?",
+
+a:[
+"Sí",
+"No",
+"Solo imágenes",
+"Solo documentos"
+],
+
+c:0
+}
+
+]
+},
+
+
+/* 7 */
+
+{
+title:"🔄 Actividad 7 - Uso del Snapshot",
+
+description:"Aprende cuándo utilizar una instantánea.",
+
+questions:[
+
+{
+q:"Antes de instalar un programa peligroso, ¿qué conviene hacer?",
+
+a:[
+"Crear un Snapshot",
+"Eliminar la VM",
+"Desconectar el monitor",
+"Formatear todo"
+],
+
+c:0
+},
+
+{
+q:"Si una actualización causa problemas, un Snapshot puede permitir:",
+
+a:[
+"Volver al estado anterior",
+"Comprar más RAM",
+"Reparar físicamente el PC",
+"Crear Internet"
+],
+
+c:0
+},
+
+{
+q:"¿Para qué es especialmente útil?",
+
+a:[
+"Probar cambios y poder revertirlos",
+"Imprimir",
+"Escanear",
+"Reproducir música"
+],
+
+c:0
+}
+
+]
+},
+
+
+/* 8 */
+
+{
+title:"⚖️ Actividad 8 - Snapshot vs Backup",
+
+description:"Aprende la diferencia entre ambos.",
+
+questions:[
+
+{
+q:"¿Cuál describe mejor un Snapshot?",
+
+a:[
+"Guarda el estado de una VM",
+"Es siempre una copia externa",
+"Solo guarda fotos",
+"Es un antivirus"
+],
+
+c:0
+},
+
+{
+q:"¿Cuál describe mejor un Backup?",
+
+a:[
+"Una copia de seguridad",
+"Una captura de pantalla",
+"Un procesador",
+"Un monitor"
+],
+
+c:0
+},
+
+{
+q:"Para proteger archivos importantes ante una pérdida, ¿qué es más apropiado?",
+
+a:[
+"Backup",
+"Snapshot únicamente",
+"Teclado",
+"Monitor"
+],
+
+c:0
+}
+
+]
+},
+
+
+/* 9 */
+
+{
+title:"💾 Actividad 9 - Backup",
+
+description:"Comprueba cuánto sabes sobre copias de seguridad.",
+
+questions:[
+
+{
+q:"¿Qué es un Backup?",
+
+a:[
+"Una copia de seguridad",
+"Una máquina virtual",
+"Un sistema operativo",
+"Un navegador"
+],
+
+c:0
+},
+
+{
+q:"¿Cuál es el objetivo principal de un Backup?",
+
+a:[
+"Recuperar información",
+"Aumentar la pantalla",
+"Crear una red",
+"Reducir el teclado"
+],
+
+c:0
+},
+
+{
+q:"¿Un Backup puede utilizarse para recuperar datos perdidos?",
+
+a:[
+"Sí",
+"No",
+"Solo fotos",
+"Solo música"
+],
+
+c:0
+}
+
+]
+},
+
+
+/* 10 */
+
+{
+title:"📦 Actividad 10 - Backup Completo",
+
+description:"Aprende cómo funciona el backup completo.",
+
+questions:[
+
+{
+q:"¿Qué copia un Backup completo?",
+
+a:[
+"Todos los datos seleccionados",
+"Solo los cambios",
+"Solo archivos nuevos",
+"Nada"
+],
+
+c:0
+},
+
+{
+q:"¿Qué ventaja tiene?",
+
+a:[
+"Facilita una restauración completa",
+"No utiliza almacenamiento",
+"No necesita datos",
+"Es invisible"
+],
+
+c:0
+}
+
+]
+},
+
+
+/* 11 */
+
+{
+title:"➕ Actividad 11 - Backup Incremental",
+
+description:"Aprende sobre backups incrementales.",
+
+questions:[
+
+{
+q:"¿Qué copia un backup incremental?",
+
+a:[
+"Los cambios desde el último backup",
+"Todos los datos siempre",
+"Solo el sistema operativo",
+"Ningún archivo"
+],
+
+c:0
+},
+
+{
+q:"¿Puede ahorrar espacio comparado con hacer siempre backups completos?",
+
+a:[
+"Sí",
+"No",
+"Siempre ocupa más",
+"No guarda información"
+],
+
+c:0
+}
+
+]
+},
+
+
+/* 12 */
+
+{
+title:"🔀 Actividad 12 - Backup Diferencial",
+
+description:"Aprende sobre backups diferenciales.",
+
+questions:[
+
+{
+q:"¿Desde qué referencia copia los cambios un backup diferencial?",
+
+a:[
+"Desde el último backup completo",
+"Desde el teclado",
+"Desde el último apagado",
+"Desde el monitor"
+],
+
+c:0
+},
+
+{
+q:"¿Los backups diferenciales pueden crecer con el tiempo?",
+
+a:[
+"Sí",
+"No",
+"Siempre disminuyen",
+"Nunca almacenan datos"
+],
+
+c:0
+}
+
+]
+},
+
+
+/* 13 */
+
+{
+title:"🚨 Actividad 13 - Recuperación",
+
+description:"Resuelve situaciones de recuperación.",
+
+questions:[
+
+{
+q:"La VM dejó de funcionar después de una modificación. ¿Qué puedes utilizar para regresar al estado guardado?",
+
+a:[
+"Snapshot",
+"Monitor",
+"Teclado",
+"Router"
+],
+
+c:0
+},
+
+{
+q:"Se perdieron archivos importantes. ¿Qué utilizarías para recuperarlos?",
+
+a:[
+"Backup",
+"Mouse",
+"Monitor",
+"CPU"
+],
+
+c:0
+},
+
+{
+q:"¿Qué significa recuperar una máquina virtual?",
+
+a:[
+"Restaurarla después de una falla",
+"Eliminarla",
+"Apagar el monitor",
+"Crear una impresora"
+],
+
+c:0
+}
+
+]
+},
+
+
+/* 14 */
+
+{
+title:"🧠 Actividad 14 - ¿Qué elegirías?",
+
+description:"Analiza cada situación.",
+
+questions:[
+
+{
+q:"Quieres experimentar con una configuración y poder regresar rápidamente.",
+
+a:[
+"Snapshot",
+"Backup solamente",
+"Eliminar la VM",
+"Formatear el equipo"
+],
+
+c:0
+},
+
+{
+q:"Quieres proteger tus archivos ante una posible pérdida.",
+
+a:[
+"Backup",
+"Snapshot únicamente",
+"Teclado",
+"Monitor"
+],
+
+c:0
+},
+
+{
+q:"Quieres ejecutar otro sistema operativo dentro de tu PC.",
+
+a:[
+"Máquina virtual",
+"Backup",
+"Snapshot",
+"Impresora"
+],
+
+c:0
+}
+
+]
+},
+
+
+/* 15 */
+
+{
+title:"✅ Actividad 15 - Verdadero o Falso",
+
+description:"Responde correctamente las afirmaciones.",
+
+questions:[
+
+{
+q:"Una máquina virtual puede ejecutar un sistema operativo.",
+
+a:[
+"Verdadero",
+"Falso"
+],
+
+c:0
+},
+
+{
+q:"Un Snapshot y un Backup son exactamente lo mismo.",
+
+a:[
+"Verdadero",
+"Falso"
+],
+
+c:1
+},
+
+{
+q:"Un Backup sirve para recuperar información.",
+
+a:[
+"Verdadero",
+"Falso"
+],
+
+c:0
+},
+
+{
+q:"Las máquinas virtuales consumen recursos del equipo físico.",
+
+a:[
+"Verdadero",
+"Falso"
+],
+
+c:0
+},
+
+{
+q:"Un Snapshot puede ayudar a volver a un estado anterior.",
+
+a:[
+"Verdadero",
+"Falso"
+],
+
+c:0
+}
+
+]
+},
+
+
+/* 16 */
+
+{
+title:"🔗 Actividad 16 - Relaciona conceptos",
+
+description:"Elige la definición correcta.",
+
+questions:[
+
+{
+q:"¿Qué corresponde a Snapshot?",
+
+a:[
+"Estado guardado de una VM",
+"Copia de seguridad",
+"Procesador",
+"Servidor físico"
+],
+
+c:0
+},
+
+{
+q:"¿Qué corresponde a Backup?",
+
+a:[
+"Copia de seguridad",
+"Estado de pantalla",
+"CPU",
+"RAM"
+],
+
+c:0
+},
+
+{
+q:"¿Qué corresponde a recuperación?",
+
+a:[
+"Restaurar información o una VM",
+"Eliminar archivos",
+"Crear un teclado",
+"Comprar almacenamiento"
+],
+
+c:0
+},
+
+{
+q:"¿Qué corresponde a máquina virtual?",
+
+a:[
+"Entorno virtualizado",
+"Backup",
+"Snapshot",
+"Disco externo"
+],
+
+c:0
+}
+
+]
+},
+
+
+/* 17 */
+
+{
+title:"🕵️ Actividad 17 - Detecta el error",
+
+description:"Encuentra la opción incorrecta.",
+
+questions:[
+
+{
+q:"Un estudiante dice: 'Un Snapshot es una copia de seguridad diseñada para sustituir todos los backups'. ¿Qué está mal?",
+
+a:[
+"Snapshot y Backup tienen propósitos diferentes",
+"Está completamente correcto",
+"Los backups no existen",
+"Los Snapshots son antivirus"
+],
+
+c:0
+},
+
+{
+q:"Un estudiante dice: 'Una VM no utiliza RAM'. ¿Qué está mal?",
+
+a:[
+"Una VM necesita recursos del equipo",
+"Está correcto",
+"La RAM no existe",
+"Las VM solo utilizan teclado"
+],
+
+c:0
+},
+
+{
+q:"Un estudiante dice: 'Un backup incremental copia siempre todos los archivos'.",
+
+a:[
+"El incremental copia cambios desde el último backup",
+"Está correcto",
+"Los backups no guardan archivos",
+"Solo copia fotos"
+],
+
+c:0
+}
+
+]
+},
+
+
+/* 18 */
+
+{
+title:"⏱️ Actividad 18 - Contrarreloj",
+
+description:"Responde antes de que se acabe el tiempo.",
+
+timer:true,
+
+questions:[
+
+{
+q:"¿Qué es un Snapshot?",
+a:[
+"Estado guardado de una VM",
+"Antivirus",
+"Monitor",
+"CPU"
+],
+c:0
+},
+
+{
+q:"¿Qué es un Backup?",
+a:[
+"Copia de seguridad",
+"Teclado",
+"Router",
+"Pantalla"
+],
+c:0
+},
+
+{
+q:"¿Qué backup copia todos los datos?",
+a:[
+"Completo",
+"Incremental",
+"Diferencial",
+"Snapshot"
+],
+c:0
+},
+
+{
+q:"¿Qué permite una VM?",
+a:[
+"Ejecutar sistemas virtualizados",
+"Crear RAM física",
+"Reparar un monitor",
+"Crear electricidad"
+],
+c:0
+},
+
+{
+q:"¿Qué sirve para volver a un estado anterior?",
+a:[
+"Snapshot",
+"Teclado",
+"Monitor",
+"Mouse"
+],
+c:0
+}
+
+]
+},
+
+
+/* 19 */
+
+{
+title:"👥 Actividad 19 - Reto por Equipos",
+
+description:"Equipo 1 contra Equipo 2. Cada respuesta correcta vale un punto.",
+
+teams:true,
+
+questions:[
+
+{
+q:"Equipo 1: ¿Qué utilizarías antes de probar una configuración peligrosa?",
+a:[
+"Snapshot",
+"Monitor",
+"Impresora",
+"Router"
+],
+c:0
+},
+
+{
+q:"Equipo 2: ¿Qué utilizarías para recuperar archivos perdidos?",
+a:[
+"Backup",
+"Snapshot solamente",
+"Teclado",
+"CPU"
+],
+c:0
+},
+
+{
+q:"Equipo 1: ¿Qué backup copia todos los datos?",
+a:[
+"Completo",
+"Incremental",
+"Diferencial",
+"Snapshot"
+],
+c:0
+},
+
+{
+q:"Equipo 2: ¿Qué backup copia cambios desde el último backup?",
+a:[
+"Incremental",
+"Completo",
+"Snapshot",
+"Ninguno"
+],
+c:0
+},
+
+{
+q:"Equipo 1: ¿Qué backup toma como referencia el último completo?",
+a:[
+"Diferencial",
+"Incremental",
+"Snapshot",
+"Manual"
+],
+c:0
+},
+
+{
+q:"Equipo 2: ¿Qué es una máquina virtual?",
+a:[
+"Un entorno virtualizado",
+"Una impresora",
+"Un cable",
+"Una memoria USB"
+],
+c:0
+}
+
+]
+},
+
+
+/* 20 */
+
+{
+title:"👑 Actividad 20 - Gran Quiz Final",
+
+description:"El desafío definitivo. ¡Demuestra todo lo aprendido!",
+
+questions:[
+
+{
+q:"¿Qué es una máquina virtual?",
+a:[
+"Un entorno que simula una computadora",
+"Una impresora",
+"Una memoria USB",
+"Un router"
+],
+c:0
+},
+
+{
+q:"¿Cuál es una ventaja de una VM?",
+a:[
+"Permite probar sistemas en entornos aislados",
+"No necesita recursos",
+"Siempre es más rápida",
+"No necesita almacenamiento"
+],
+c:0
+},
+
+{
+q:"¿Cuál es una desventaja?",
+a:[
+"Puede consumir bastante RAM y CPU",
+"No utiliza recursos",
+"No necesita disco",
+"Es imposible usarla"
+],
+c:0
+},
+
+{
+q:"¿Qué es un Snapshot?",
+a:[
+"Una copia del estado de una VM",
+"Un backup completo",
+"Un antivirus",
+"Un navegador"
+],
+c:0
+},
+
+{
+q:"¿Para qué sirve un Snapshot?",
+a:[
+"Para volver a un estado anterior",
+"Para aumentar RAM",
+"Para crear Internet",
+"Para reparar hardware"
+],
+c:0
+},
+
+{
+q:"¿Qué es un Backup?",
+a:[
+"Una copia de seguridad",
+"Una VM",
+"Una CPU",
+"Una red"
+],
+c:0
+},
+
+{
+q:"¿Qué backup copia todos los datos?",
+a:[
+"Completo",
+"Incremental",
+"Diferencial",
+"Snapshot"
+],
+c:0
+},
+
+{
+q:"¿Qué backup copia cambios desde el último backup?",
+a:[
+"Incremental",
+"Completo",
+"Diferencial",
+"Snapshot"
+],
+c:0
+},
+
+{
+q:"¿Qué backup copia cambios desde el último backup completo?",
+a:[
+"Diferencial",
+"Incremental",
+"Completo",
+"Snapshot"
+],
+c:0
+},
+
+{
+q:"¿Qué significa recuperar una máquina virtual?",
+a:[
+"Restaurarla después de una falla",
+"Eliminarla",
+"Apagar el monitor",
+"Crear un teclado"
+],
+c:0
+}
+
+]
+
+}
+
+];
+
+
+/* =====================================================
+   VARIABLES DEL JUEGO
+===================================================== */
+
+let currentActivity=0;
+let currentQuestion=0;
+let score=0;
+let totalPoints=0;
+let completed=0;
+let team=1;
+let teamScores=[0,0];
+
+let timerInterval=null;
+let timeLeft=30;
+
+
+/* =====================================================
+   CAMBIAR PANTALLA
+===================================================== */
+
+function showScreen(id){
+
+document
+.querySelectorAll(".screen")
+.forEach(screen=>{
+screen.classList.remove("active");
+});
+
+document
+.getElementById(id)
+.classList.add("active");
+
+updateResults();
+
+}
+
+
+/* =====================================================
+   INICIAR ACTIVIDAD
+===================================================== */
+
+function startActivity(index){
+
+clearInterval(timerInterval);
+
+currentActivity=index;
+currentQuestion=0;
+score=0;
+team=1;
+
+const activity=activities[index];
+
+document.getElementById("gameTitle").textContent=
+activity.title;
+
+document.getElementById("gameDescription").textContent=
+activity.description;
+
+document.getElementById("points").textContent="0";
+
+document.getElementById("teamBox").style.display=
+activity.teams ? "block":"none";
+
+document.getElementById("timer").style.display=
+activity.timer ? "block":"none";
+
+showScreen("game");
+
+loadQuestion();
+
+if(activity.timer){
+
+startTimer();
+
+}
+
+}
+
+
+/* =====================================================
+   CARGAR PREGUNTA
+===================================================== */
+
+function loadQuestion(){
+
+const activity=activities[currentActivity];
+
+const question=activity.questions[currentQuestion];
+
+document.getElementById("questionNumber").textContent=
+"Pregunta "+(currentQuestion+1)+" de "+activity.questions.length;
+
+document.getElementById("questionText").textContent=
+question.q;
+
+const answers=document.getElementById("answers");
+
+answers.innerHTML="";
+
+document.getElementById("feedback").textContent="";
+
+document.getElementById("nextButton").style.display=
+"none";
+
+
+question.a.forEach((answer,index)=>{
+
+const button=document.createElement("button");
+
+button.className="answer-button";
+
+button.textContent=answer;
+
+button.onclick=()=>answerQuestion(index,button);
+
+answers.appendChild(button);
+
+});
+
+
+const progress=
+((currentQuestion)/activity.questions.length)*100;
+
+document.getElementById("progress").style.width=
+progress+"%";
+
+if(activity.teams){
+
+document.getElementById("teamNumber").textContent=
+team;
+
+}
+
+}
+
+
+/* =====================================================
+   RESPONDER
+===================================================== */
+
+function answerQuestion(index,button){
+
+const activity=activities[currentActivity];
+
+const question=activity.questions[currentQuestion];
+
+const buttons=
+document.querySelectorAll(".answer-button");
+
+buttons.forEach(b=>{
+b.disabled=true;
+});
+
+
+if(index===question.c){
+
+button.classList.add("correct");
+
+score++;
+totalPoints++;
+
+if(activity.teams){
+
+teamScores[team-1]++;
+
+}
+
+document.getElementById("feedback").textContent=
+"🎉 ¡Correcto! +1 punto";
+
+}else{
+
+button.classList.add("wrong");
+
+buttons[question.c].classList.add("correct");
+
+document.getElementById("feedback").textContent=
+"❌ Incorrecto. La respuesta correcta era: "+
+question.a[question.c];
+
+}
+
+
+document.getElementById("points").textContent=
+score;
+
+document.getElementById("nextButton").style.display=
+"inline-block";
+
+}
+
+
+/* =====================================================
+   SIGUIENTE
+===================================================== */
+
+function nextQuestion(){
+
+currentQuestion++;
+
+const activity=activities[currentActivity];
+
+
+if(activity.teams){
+
+team=team===1 ? 2 : 1;
+
+}
+
+
+if(currentQuestion>=activity.questions.length){
+
+finishActivity();
+
+return;
+
+}
+
+loadQuestion();
+
+}
+
+
+/* =====================================================
+   FINALIZAR ACTIVIDAD
+===================================================== */
+
+function finishActivity(){
+
+clearInterval(timerInterval);
+
+completed++;
+
+const activity=activities[currentActivity];
+
+const total=activity.questions.length;
+
+let message="";
+
+if(score===total){
+
+message="🏆 ¡PERFECTO!";
+
+}else if(score>=Math.ceil(total/2)){
+
+message="🔥 ¡Muy buen trabajo!";
+
+}else{
+
+message="💪 ¡Sigue practicando!";
+
+}
+
+
+document.getElementById("questionNumber").textContent=
+"ACTIVIDAD TERMINADA";
+
+document.getElementById("questionText").innerHTML=
+message;
+
+document.getElementById("answers").innerHTML=`
+
+<div style="
+grid-column:1/-1;
+text-align:center;
+padding:20px;
+">
+
+<h2>
+${score} / ${total} puntos
+</h2>
+
+<p style="margin-top:15px;color:#475569;">
+${getMessage(score,total)}
+</p>
+
+</div>
+
+`;
+
+document.getElementById("feedback").textContent="";
+
+document.getElementById("nextButton").style.display=
+"none";
+
+document.getElementById("progress").style.width=
+"100%";
+
+if(activity.teams){
+
+document.getElementById("answers").innerHTML+=`
+
+<div style="
+grid-column:1/-1;
+background:#1e293b;
+color:white;
+padding:20px;
+border-radius:15px;
+">
+
+<h3>🏆 Resultado por equipos</h3>
+
+<p>🟢 Equipo 1: ${teamScores[0]}</p>
+
+<p>🔵 Equipo 2: ${teamScores[1]}</p>
+
+</div>
+
+`;
+
+}
+
+updateResults();
+
+}
+
+
+/* =====================================================
+   TIMER
+===================================================== */
+
+function startTimer(){
+
+timeLeft=30;
+
+document.getElementById("timer").textContent=
+"⏱️ "+timeLeft+" segundos";
+
+timerInterval=setInterval(()=>{
+
+timeLeft--;
+
+document.getElementById("timer").textContent=
+"⏱️ "+timeLeft+" segundos";
+
+if(timeLeft<=0){
+
+clearInterval(timerInterval);
+
+document.getElementById("feedback").textContent=
+"⏰ ¡Se acabó el tiempo!";
+
+document
+.querySelectorAll(".answer-button")
+.forEach(button=>{
+button.disabled=true;
+});
+
+document.getElementById("nextButton").style.display=
+"inline-block";
+
+}
+
+},1000);
+
+}
+
+
+/* =====================================================
+   MENSAJE FINAL
+===================================================== */
+
+function getMessage(score,total){
+
+const percentage=(score/total)*100;
+
+if(percentage===100){
+
+return "¡Dominaste completamente este tema! 👑";
+
+}
+
+if(percentage>=80){
+
+return "¡Excelente! Tienes muy buen conocimiento. 🔥";
+
+}
+
+if(percentage>=60){
+
+return "¡Muy bien! Solo necesitas repasar algunos conceptos. 👍";
+
+}
+
+return "Repasa el material y vuelve a intentarlo. 💪";
+
+}
+
+
+/* =====================================================
+   RESULTADOS
+===================================================== */
+
+function updateResults(){
+
+document.getElementById("totalPoints").textContent=
+totalPoints;
+
+document.getElementById("completedActivities").textContent=
+completed;
+
+}
+
+
+/* =====================================================
+   INICIALIZACIÓN
+===================================================== */
+
+updateResults();
+
+</script>
+
+</body>
+</html>
